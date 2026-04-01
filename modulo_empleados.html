@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo de Empleados</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('granja3d.png') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.88);
+      margin: 10px auto;
+      padding: 15px;
+      width: 95%;
+      max-width: 900px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: #6c2c00;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    h2 {
+      color: #b37500;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      padding: 12px;
+    }
+
+    legend {
+      font-weight: bold;
+      color: #333;
+      padding: 0 10px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      gap: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 3px;
+      color: #333;
+      font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #D6D685;
+      color: #6c2c00;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      float: right;
+      margin-top: 10px;
+      margin-bottom: 28px;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background: #c4c473;
+      color: #5a2400;
+    }
+
+    .button {
+      background: #B8D685;
+      color: #254D1B;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      float: left;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background: #a6c473;
+      color: #1a3a14;
+    }
+
+    /* Ajustes para Celulares (Pantallas pequeñas) */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+      .overlay {
+        padding: 10px;
+      }
+      fieldset {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <h1>Pollos y Huevos de Cundinamarca</h1>
+    <h2 id="formTitle">Módulo de Empleados</h2>
+
+    <form id="empleadoForm">
+      <fieldset>
+        <legend>Datos Personales</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre completo:</label>
+            <input type="text" name="nombre" required>
+          </div>
+          <div class="form-group">
+            <label>Tipo de documento:</label>
+            <select name="tipoDocumento" required>
+              <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
+              <option value="Cédula de Extranjería">Cédula de Extranjería</option>
+              <option value="Pasaporte">Pasaporte</option>
+              <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+              <option value="Registro Civil">Registro Civil</option>
+              <option value="PEP">PEP</option>
+              <option value="PPT">PPT</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Número de documento:</label>
+            <input type="text" name="documento" id="docInput" required>
+          </div>
+          <div class="form-group">
+            <label>Fecha de nacimiento:</label>
+            <input type="text" name="fechaNacimiento" placeholder="AAAA-MM-DD">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nacionalidad:</label>
+            <select name="nacionalidad" onchange="toggleOtro(this)">
+              <option value="Colombiana">Colombiana</option>
+              <option value="Venezolana">Venezolana</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="nacionalidad_otro" style="display:none; margin-top:5px;">
+          </div>
+          <div class="form-group">
+            <label>Estado civil:</label>
+            <select name="estadoCivil">
+              <option value="Soltero">Soltero</option>
+              <option value="Casado">Casado</option>
+              <option value="Divorciado">Divorciado</option>
+              <option value="Viudo">Viudo</option>
+              <option value="Unión Libre">Unión Libre</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contacto</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Dirección:</label>
+            <input type="text" name="direccion">
+          </div>
+          <div class="form-group">
+            <label>Ciudad:</label>
+            <input type="text" name="ciudad">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Teléfono:</label>
+            <input type="tel" name="telefono">
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico:</label>
+            <input type="email" name="correo">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Información Laboral</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cargo:</label>
+            <select name="cargo" onchange="toggleOtro(this)">
+              <option value="">Seleccione Cargo...</option>
+              <optgroup label="Area Administrativa">
+                <option value="Gerencia">Gerencia</option>
+                <option value="Gerente general">Gerente general</option>
+                <option value="Director administrativo">Director administrativo</option>
+                <option value="Asistente administrativo">Asistente administrativo</option>
+                <option value="Recepcionista">Recepcionista</option>
+                <option value="Auxiliar de archivo">Auxiliar de archivo</option>
+                <option value="Secretario(a)">Secretario(a)</option>
+                <option value="Coordinador administrativo">Coordinador administrativo</option>
+              </optgroup>
+              <optgroup label="Area Financiera y Contable">
+                <option value="Contador público">Contador público</option>
+                <option value="Auxiliar contable">Auxiliar contable</option>
+                <option value="Analista financiero">Analista financiero</option>
+                <option value="Tesorero">Tesorero</option>
+                <option value="Auditor">Auditor</option>
+                <option value="Revisor fiscal">Revisor fiscal</option>
+                <option value="Jefe de cartera">Jefe de cartera</option>
+              </optgroup>
+              <optgroup label="Area Comercial y Ventas">
+                <option value="Asesor comercial">Asesor comercial</option>
+                <option value="Ejecutivo de ventas">Ejecutivo de ventas</option>
+                <option value="Vendedor">Vendedor</option>
+                <option value="Coordinador comercial">Coordinador comercial</option>
+                <option value="Gerente de ventas">Gerente de ventas</option>
+                <option value="Mercaderista">Mercaderista</option>
+                <option value="Telemercaderista">Telemercaderista</option>
+              </optgroup>
+              <optgroup label="Area de Tecnologia (IT)">
+                <option value="Desarrollador de software">Desarrollador de software</option>
+                <option value="Programador">Programador</option>
+                <option value="Ingeniero de sistemas">Ingeniero de sistemas</option>
+                <option value="Analista de sistemas">Analista de sistemas</option>
+                <option value="Administrador de bases de datos">Administrador de bases de datos</option>
+                <option value="Soporte técnico">Soporte técnico</option>
+                <option value="Especialista en ciberseguridad">Especialista en ciberseguridad</option>
+              </optgroup>
+              <optgroup label="Area Operativa / Produccion">
+                <option value="Operario de producción">Operario de producción</option>
+                <option value="Supervisor de planta">Supervisor de planta</option>
+                <option value="Jefe de producción">Jefe de producción</option>
+                <option value="Técnico de mantenimiento">Técnico de mantenimiento</option>
+                <option value="Ingeniero industrial">Ingeniero industrial</option>
+                <option value="Operador de maquinaria">Operador de maquinaria</option>
+              </optgroup>
+              <optgroup label="Logistica y Transporte">
+                <option value="Auxiliar logístico">Auxiliar logístico</option>
+                <option value="Coordinador logístico">Coordinador logístico</option>
+                <option value="Conductor">Conductor</option>
+                <option value="Jefe de bodega">Jefe de bodega</option>
+                <option value="Almacenista">Almacenista</option>
+                <option value="Distribuidor">Distribuidor</option>
+              </optgroup>
+              <optgroup label="Area de Salud">
+                <option value="Médico">Médico</option>
+                <option value="Enfermero(a)">Enfermero(a)</option>
+                <option value="Auxiliar de enfermería">Auxiliar de enfermería</option>
+                <option value="Bacteriólogo">Bacteriólogo</option>
+                <option value="Fisioterapeuta">Fisioterapeuta</option>
+                <option value="Odontólogo">Odontólogo</option>
+                <option value="Psicólogo">Psicólogo</option>
+              </optgroup>
+              <optgroup label="Educación">
+                <option value="Docente">Docente</option>
+                <option value="Profesor universitario">Profesor universitario</option>
+                <option value="Coordinador académico">Coordinador académico</option>
+                <option value="Rector">Rector</option>
+                <option value="Orientador escolar">Orientador escolar</option>
+              </optgroup>
+              <optgroup label="Area Legal">
+                <option value="Abogado">Abogado</option>
+                <option value="Asesor jurídico">Asesor jurídico</option>
+                <option value="Juez">Juez</option>
+                <option value="Fiscal">Fiscal</option>
+                <option value="Notario">Notario</option>
+              </optgroup>
+              <optgroup label="Oficios y Tecnicos">
+                <option value="Electricista">Electricista</option>
+                <option value="Plomero">Plomero</option>
+                <option value="Mecánico">Mecánico</option>
+                <option value="Carpintero">Carpintero</option>
+                <option value="Soldador">Soldador</option>
+                <option value="Técnico en refrigeración">Técnico en refrigeración</option>
+              </optgroup>
+              <optgroup label="Servicios Generales">
+                <option value="Auxiliar de aseo">Auxiliar de aseo</option>
+                <option value="Vigilante">Vigilante</option>
+                <option value="Portero">Portero</option>
+                <option value="Jardinero">Jardinero</option>
+                <option value="Mensajero">Mensajero</option>
+              </optgroup>
+              <optgroup label="Gastronomía y Turismo">
+                <option value="Chef">Chef</option>
+                <option value="Cocinero">Cocinero</option>
+                <option value="Auxiliar de cocina">Auxiliar de cocina</option>
+              </optgroup>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="cargo_otro" style="display:none; margin-top:5px;">
+          </div>
+          <div class="form-group">
+            <label>Departamento:</label>
+            <select name="departamento" onchange="toggleOtro(this)">
+              <option value="">Seleccione Departamento...</option>
+              <option value="Gerencia y Administración">Gerencia y Administración</option>
+              <option value="Finanzas y Contabilidad">Finanzas y Contabilidad</option>
+              <option value="Comercial y Ventas">Comercial y Ventas</option>
+              <option value="Tecnologia (IT)">Tecnologia (IT)</option>
+              <option value="Produccion y Operaciones">Produccion y Operaciones</option>
+              <option value="Logistica y Transporte">Logistica y Transporte</option>
+              <option value="Salud">Salud</option>
+              <option value="Educacion">Educacion</option>
+              <option value="Legal">Legal</option>
+              <option value="Mantenimiento y Servicios Tecnicos">Mantenimiento y Servicios Tecnicos</option>
+              <option value="Servicios Generales">Servicios Generales</option>
+              <option value="Gastronomía y Turismo">Gastronomía y Turismo</option>
+              <option value="Marketing y Comunicación">Marketing y Comunicación</option>
+              <option value="Recursos Humanos">Recursos Humanos</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="departamento_otro" style="display:none; margin-top:5px;">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de contrato:</label>
+            <select name="tipoContrato" onchange="toggleOtro(this)">
+              <option value="Término Fijo">Término Fijo</option>
+              <option value="Término Indefinido">Término Indefinido</option>
+              <option value="Obra o Labor">Obra o Labor</option>
+              <option value="Prestación de Servicios">Prestación de Servicios</option>
+              <option value="Aprendizaje">Aprendizaje</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="tipoContrato_otro" style="display:none; margin-top:5px;">
+          </div>
+          <div class="form-group">
+            <label>Fecha de ingreso:</label>
+            <input type="text" name="fechaIngreso" placeholder="AAAA-MM-DD">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jornada laboral:</label>
+            <select name="jornada">
+              <option value="Completa">Completa</option>
+              <option value="Parcial">Parcial</option>
+              <option value="Medio tiempo">Medio tiempo</option>
+              <option value="Turnos">Turnos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Salario:</label>
+            <input type="number" name="salario" step="0.01">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jefe inmediato:</label>
+            <input type="text" name="jefeInmediato">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Seguridad Social</legend>
+        <div class="form-row">
+          <div class="form-group">
+            <label>EPS:</label>
+            <select name="eps" onchange="toggleOtro(this)">
+              <option value="">Seleccione EPS...</option>
+              <option value="Sura">Sura</option>
+              <option value="Sanitas">Sanitas</option>
+              <option value="Salud Total">Salud Total</option>
+              <option value="Compensar">Compensar</option>
+              <option value="Famisanar">Famisanar</option>
+              <option value="Nueva EPS">Nueva EPS</option>
+              <option value="Mutual Ser">Mutual Ser</option>
+              <option value="Coosalud">Coosalud</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="eps_otro" placeholder="Escriba la EPS" style="display:none; margin-top:5px;">
+          </div>
+          <div class="form-group">
+            <label>Fondo de pensiones (AFP):</label>
+            <select name="afp" onchange="toggleOtro(this)">
+              <option value="">Seleccione AFP...</option>
+              <option value="Porvenir">Porvenir</option>
+              <option value="Protección">Protección</option>
+              <option value="Colfondos">Colfondos</option>
+              <option value="Skandia">Skandia</option>
+              <option value="Colpensiones">Colpensiones</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="afp_otro" placeholder="Escriba la AFP" style="display:none; margin-top:5px;">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ARL:</label>
+            <select name="arl" onchange="toggleOtro(this)">
+              <option value="">Seleccione ARL...</option>
+              <option value="Sura">Sura</option>
+              <option value="Positiva">Positiva</option>
+              <option value="Seguros Bolívar">Seguros Bolívar</option>
+              <option value="Colmena">Colmena</option>
+              <option value="AXA Colpatria">AXA Colpatria</option>
+              <option value="Mapfre">Mapfre</option>
+              <option value="Alfa">Alfa</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="arl_otro" placeholder="Escriba la ARL" style="display:none; margin-top:5px;">
+          </div>
+          <div class="form-group">
+            <label>Caja de compensación:</label>
+            <select name="cajaCompensacion" onchange="toggleOtro(this)">
+              <option value="">Seleccione Caja...</option>
+              <option value="Compensar">Compensar</option>
+              <option value="Colsubsidio">Colsubsidio</option>
+              <option value="Cafam">Cafam</option>
+              <option value="Comfama">Comfama</option>
+              <option value="Comfenalco">Comfenalco</option>
+              <option value="Otro">Otro...</option>
+            </select>
+            <input type="text" name="cajaCompensacion_otro" placeholder="Escriba la Caja" style="display:none; margin-top:5px;">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Botones -->
+      <a href="empleados.html" class="button" onclick="localStorage.removeItem('empleadoAEditar')">Regresar al Menú</a>
+      <button type="submit" id="btnSubmit">Registrar Empleado</button>
+    </form>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const formulario = document.getElementById("empleadoForm");
+  const docInput = document.getElementById("docInput");
+  const btnSubmit = document.getElementById("btnSubmit");
+  const formTitle = document.getElementById("formTitle");
+
+  // Formateo de documento con puntos
+  docInput.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, ''); 
+  });
+  docInput.addEventListener('blur', function() {
+    if (this.value) {
+      let num = this.value.replace(/\./g, '');
+      this.value = new Intl.NumberFormat('es-CO').format(num);
+    }
+  });
+
+  // Forzar mayúsculas (excepto correo)
+  formulario.addEventListener('input', function(e) {
+    if (e.target.tagName === 'INPUT' && e.target.type !== 'email' && e.target.name !== 'correo') {
+      e.target.value = e.target.value.toUpperCase();
+    }
+  });
+
+  // Manejo de opción "Otro"
+  window.toggleOtro = function(select) {
+    const inputOtro = select.parentNode.querySelector('input[type="text"]');
+    if (select.value === "Otro") {
+      inputOtro.style.display = "block";
+      inputOtro.required = true;
+    } else {
+      inputOtro.style.display = "none";
+      inputOtro.required = false;
+      inputOtro.value = "";
+    }
+  };
+
+  // Cargar datos para edición
+  const idxEdicion = localStorage.getItem("empleadoAEditar");
+  let empleados = JSON.parse(localStorage.getItem("empleados")) || [];
+
+  if (idxEdicion !== null && idxEdicion !== "") {
+    const emp = empleados[parseInt(idxEdicion)];
+    if (emp) {
+      formTitle.textContent = "Editar Empleado";
+      btnSubmit.textContent = "Guardar Cambios";
+
+      Object.keys(emp).forEach(key => {
+        const input = formulario.querySelector(`[name="${key}"]`);
+        if (input) {
+          if (input.tagName === "SELECT") {
+            const matchedOption = Array.from(input.options).find(opt => opt.value.toUpperCase() === String(emp[key]).toUpperCase());
+            if (matchedOption) {
+              input.value = matchedOption.value;
+            } else if (emp[key]) {
+              input.value = "Otro";
+              window.toggleOtro(input);
+              const inputOtro = input.parentNode.querySelector('input[type="text"]');
+              if (inputOtro) inputOtro.value = emp[key];
+            }
+          } else {
+            input.value = emp[key];
+            // Formatear documento con puntos inmediatamente al cargar para edición
+            if (key === 'documento' && input.value) {
+              let num = input.value.replace(/\./g, '');
+              input.value = new Intl.NumberFormat('es-CO').format(num);
+            }
+          }
+        }
+      });
+    }
+  }
+
+  formulario.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formData = new FormData(formulario);
+    
+    const getVal = (name, esOtro = false) => {
+      let val = formData.get(name);
+      if (esOtro && val === "Otro") val = formData.get(name + "_otro");
+      if (!val) return "";
+      return (name === 'correo') ? val : val.toString().toUpperCase();
+    };
+
+    const empleado = {
+      nombre: getVal('nombre'),
+      tipoDocumento: getVal('tipoDocumento'),
+      documento: formData.get('documento').replace(/\./g, ''), // Guardar siempre sin puntos
+      fechaNacimiento: getVal('fechaNacimiento'),
+      nacionalidad: getVal('nacionalidad', true),
+      estadoCivil: getVal('estadoCivil'),
+      direccion: getVal('direccion'),
+      ciudad: getVal('ciudad'),
+      telefono: getVal('telefono'),
+      correo: getVal('correo'),
+      cargo: getVal('cargo', true),
+      departamento: getVal('departamento', true),
+      tipoContrato: getVal('tipoContrato', true),
+      fechaIngreso: getVal('fechaIngreso'),
+      jornada: getVal('jornada'),
+      salario: formData.get('salario'),
+      jefeInmediato: getVal('jefeInmediato'),
+      eps: getVal('eps', true),
+      afp: getVal('afp', true),
+      arl: getVal('arl', true),
+      cajaCompensacion: getVal('cajaCompensacion', true)
+    };
+
+    if (idxEdicion !== null && idxEdicion !== "") {
+      empleados[parseInt(idxEdicion)] = empleado;
+      alert('✅ Cambios guardados correctamente');
+      localStorage.removeItem("empleadoAEditar"); // Limpiar después de usar
+      localStorage.setItem("empleados", JSON.stringify(empleados));
+      window.location.href = "lista-empleados.html";
+    } else {
+      empleados.push(empleado);
+      localStorage.setItem("empleados", JSON.stringify(empleados));
+      alert('✅ Empleado registrado correctamente');
+      formulario.reset(); // Opcional: limpiar para nuevo registro
+      window.location.reload();
+    }
+  });
+});
+</script>
+</body>
+</html>

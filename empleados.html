@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empleados - Menú Principal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('granja3d.png') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.88);
+      margin: 20px auto;
+      padding: 20px;
+      width: 92%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: #6c2c00;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    h2 {
+      color: #b37500;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .button {
+      background: #D6D685;
+      color: #6c2c00;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 250px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      background: #c4c473;
+      color: #5a2400;
+    }
+
+    .button-secondary {
+      background: #B8D685;
+      color: #254D1B;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      min-width: 180px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .button-secondary:hover {
+      background: #a6c473;
+      color: #1a3a14;
+    }
+
+    .button-logout {
+      background: #1b5e20;
+      color: #ffffff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      min-width: 180px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .button-logout:hover {
+      background: #144517;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <h1>Pollos y Huevos de Cundinamarca</h1>
+    <h2>Módulo de Empleados</h2>
+
+    <div class="button-container">
+      <a href="modulo_empleados.html" class="button" onclick="localStorage.removeItem('empleadoAEditar')">Registrar Empleado</a>
+      <a href="lista-empleados.html" class="button-secondary">Empleados</a>
+      <a href="#" id="btnLogout" class="button-logout">Cerrar Sesión</a>
+    </div>
+  </div>
+
+  <script>
+    // Verificar si hay una sesión activa al cargar la página
+    if (!localStorage.getItem("usuarioActivo")) {
+      window.location.href = "index.html";
+    }
+
+    // Lógica para cerrar sesión
+    document.getElementById("btnLogout").addEventListener("click", function(e) {
+      e.preventDefault();
+      localStorage.removeItem("usuarioActivo");
+      alert("Sesión cerrada correctamente.");
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>

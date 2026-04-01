@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informe Técnico - Pollos y Huevos de Cundinamarca</title>
+  <style>
+    :root {
+      --primary: #6c2c00;
+      --secondary: #b37500;
+      --accent: #B8D685;
+      --bg: #f4f1ea;
+      --text: #333;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    header {
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+    }
+    h1 { color: var(--primary); margin: 0; font-size: 28px; }
+    h2 { color: var(--secondary); border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-top: 30px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      background: #fafafa;
+      padding: 15px;
+      border-left: 5px solid var(--accent);
+      border-radius: 4px;
+    }
+    code {
+      background: #eee;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .footer {
+      margin-top: 50px;
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+    }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Informe de Aplicación Móvil</h1>
+      <p><strong>Proyecto:</strong> Gestión de Empleados - Pollos y Huevos de Cundinamarca</p>
+      <p><strong>Versión:</strong> 1.0.0 (Android 11 Compatible)</p>
+    </header>
+
+    <section>
+      <h2>1. Descripción General</h2>
+      <p>La aplicación es una solución híbrida diseñada para la gestión integral del talento humano de la granja. Permite el control de acceso, registro, edición y visualización de la nómina de empleados en tiempo real desde dispositivos móviles.</p>
+    </section>
+
+    <section>
+      <h2>2. Funcionalidades Principales</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Autenticación Segura</strong>
+          <p>Acceso restringido para Administradores (vía credenciales fijas) y Empleados (vía nombre y documento).</p>
+        </div>
+        <div class="card">
+          <strong>Gestión CRUD</strong>
+          <p>Registro, lectura, actualización y eliminación de perfiles laborales con más de 20 campos de información.</p>
+        </div>
+        <div class="card">
+          <strong>Búsqueda Inteligente</strong>
+          <p>Filtrado dinámico en tiempo real por nombre o número de cédula para facilitar la navegación.</p>
+        </div>
+        <div class="card">
+          <strong>Persistencia Nativa</strong>
+          <p>Almacenamiento de datos persistente que sobrevive al cierre de la aplicación o reinicio del equipo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Metodologías y Tecnologías</h2>
+      <ul>
+        <li><strong>Arquitectura:</strong> Desarrollo Híbrido basado en <code>WebView</code> optimizado para Android 11.</li>
+        <li><strong>Persistencia de Datos:</strong> Uso de <code>localStorage</code> de HTML5 sincronizado mediante un esquema <code>https</code> seguro en Capacitor.</li>
+        <li><strong>Diseño Responsivo:</strong> Implementación de <code>Media Queries</code> y <code>Viewport Units</code> para garantizar que la interfaz se adapte a diferentes tamaños de pantalla móvil.</li>
+        <li><strong>Formatters:</strong> Uso de la API <code>Intl.NumberFormat</code> para la normalización de documentos de identidad y salarios bajo el estándar colombiano (es-CO).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Herramientas Instaladas y Configuración</h2>
+      <p>Para la construcción del entorno de desarrollo se utilizaron las siguientes herramientas de grado profesional:</p>
+      <table style="width:100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background: var(--accent); color: white;">
+            <th style="padding: 10px; text-align: left;">Herramienta</th>
+            <th style="padding: 10px; text-align: left;">Versión / Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Node.js & NPM</td>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Motor de ejecución y gestión de paquetes.</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Capacitor CLI 5.0</td>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Puente entre el código web y las APIs nativas de Android.</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Java JDK 21</td>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Entorno de compilación (Configurado con Gradle 8.5).</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Android SDK 33</td>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Target API para compatibilidad con Android 11/12/13.</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Capacitor Assets</td>
+            <td style="padding: 10px; border-bottom: 1px solid #eee;">Generación automática de iconos y pantallas de carga.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Optimización de Rendimiento</h2>
+      <p>Se aplicaron técnicas de optimización de activos para garantizar una carga fluida:</p>
+      <ul>
+        <li>Reducción de peso de imágenes de fondo de <strong>~5MB a 35KB</strong> mediante compresión web.</li>
+        <li>Ajuste de fondo mediante <code>background-size: 100% 100%</code> para evitar re-escalados costosos en el procesador.</li>
+        <li>Desactivación de <code>JdkImageTransform</code> para asegurar la compatibilidad de compilación en Windows.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Proceso de Resolución Técnica (Troubleshooting)</h2>
+      <p>Uno de los mayores desafíos del proyecto fue la compatibilidad del entorno. Se documentan las soluciones aplicadas:</p>
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>Incompatibilidad Java 21 vs Gradle:</strong>
+        <p>Se detectó el error <code>Unsupported class file major version 65</code>. Se resolvió actualizando manualmente el Gradle Wrapper de la versión 8.0.2 a la <strong>8.5</strong> en el archivo <code>gradle-wrapper.properties</code>.</p>
+      </div>
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>Fallo de jlink.exe (JdkImageTransform):</strong>
+        <p>Error crítico en Windows al procesar módulos de Java. Se solucionó inyectando banderas de configuración en <code>gradle.properties</code>:</p>
+        <ul>
+          <li><code>android.enableDexingArtifactTransform=false</code></li>
+          <li><code>android.enableJdkImageTransform=false</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <strong>Automatización del Build:</strong>
+        <p>Se creó un comando personalizado en <code>package.json</code> para manejar la estructura de archivos de Windows:</p>
+        <code>"apk": "if not exist www mkdir www && xcopy /y ... && move /y www\\login.html www\\index.html ..."</code>
+        <p>Este script garantiza que el punto de entrada sea siempre el Login y que los activos se sincronicen antes de compilar.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Guía de Ejecución Rápida</h2>
+      <p>Para generar nuevas versiones de la aplicación desde la terminal PowerShell, se estableció el siguiente flujo de comandos:</p>
+      <ol>
+        <li>Navegar a la raíz: <code>cd "C:\Users\davix\Desktop\ProyectoAndroidEmpleados"</code></li>
+        <li>Limpiar procesos bloqueados: <code>Stop-Process -Name "java"</code></li>
+        <li>Limpiar caché corrupta: <code>Remove-Item -Recurse -Force "$env:USERPROFILE\.gradle\caches\transforms-3"</code></li>
+        <li>Compilar: <code>npm run apk</code></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>8. Esquema de Carpetas y Estructura del Proyecto</h2>
+      <p>La arquitectura del proyecto se divide en dos directorios principales para separar el código fuente de la compilación nativa:</p>
+      
+      <div class="card">
+        <pre style="margin: 0; font-size: 13px;">
+C:\Users\davix\Desktop\
+├── <strong>ProyectoAndroidEmpleados/</strong> (Proyecto Capacitor - Raíz)
+│   ├── <strong>android/</strong>              (Código nativo generado para Android)
+│   │   ├── app/              (Configuración de Gradle y Manifest)
+│   │   └── gradlew.bat       (Script de construcción para Windows)
+│   ├── <strong>www/</strong>                  (Copia de producción de los archivos web)
+│   ├── capacitor.config.json (Configuración del nombre e ID de la App)
+│   └── package.json          (Scripts de automatización 'npm run apk')
+│
+└── <strong>empleados android/</strong>        (Carpeta de Desarrollo - Origen)
+    ├── <strong>index.html</strong>            (Punto de entrada / Login)
+    ├── empleados.html        (Menú de navegación)
+    ├── lista-empleados.html  (Visualización y búsqueda)
+    ├── modulo_empleados.html (Registro y edición)
+    ├── informe_tecnico.html  (Manual técnico y de usuario)
+    ├── <strong>Imágenes/Assets</strong>
+    │   ├── granja3d.png      (Fondo de módulos)
+    │   ├── logo_pollos_y_huevos.png (Icono oficial)
+    │   └── modulo_de_inventarios.png (Fondo de login)
+    └── package.json          (Configuración local de desarrollo)
+        </pre>
+      </div>
+      <p style="font-size: 14px; margin-top: 10px;">
+        * <strong>Nota:</strong> Cualquier cambio en la carpeta de desarrollo requiere ejecutar <code>npm run apk</code> para sincronizar con la carpeta <code>www</code> del proyecto nativo.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Manual de Usuario (Guía de Operación)</h2>
+      <p>Siga estos pasos para operar la aplicación de manera eficiente:</p>
+
+      <div class="card" style="margin-bottom: 15px; background: #fff5e6; border-color: #d4a017;">
+        <strong>9.1 Credenciales Maestras (Administrador):</strong>
+        <p>Para el primer ingreso y gestión total del sistema, utilice los siguientes datos:</p>
+        <table style="width:100%; margin-top: 10px; border: 1px solid #ddd;">
+          <tr style="background: #eee;">
+            <td style="padding: 5px;"><strong>Usuario:</strong></td>
+            <td style="padding: 5px;"><code>admin</code></td>
+            <td style="padding: 5px;"><strong>Contraseña:</strong></td>
+            <td style="padding: 5px;"><code>123456789</code></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>9.2 Acceso de Empleados:</strong>
+        <p>Los empleados registrados también pueden ingresar usando su <strong>Nombre completo</strong> como usuario y su <strong>Número de Documento</strong> (sin puntos) como contraseña.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>9.3 Registro de Personal:</strong>
+        <p>Desde el Menú Principal, seleccione <strong>"Registrar Empleado"</strong>. Complete el formulario detalladamente. Note que el sistema aplicará automáticamente el formato de puntos a la cédula al salir del campo (blur).</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>9.4 Consulta y Búsqueda:</strong>
+        <p>En la sección <strong>"Empleados"</strong>, utilice la barra de búsqueda superior para filtrar registros por nombre o número de documento. La tabla se ajustará automáticamente mientras escribe.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 15px;">
+        <strong>9.5 Edición de Información:</strong>
+        <p>Para modificar datos, ubique al empleado en la lista y presione el botón azul <strong>"Editar"</strong>. El sistema lo llevará al formulario con la información precargada. Realice los cambios y presione <strong>"Guardar Cambios"</strong> para actualizar la base de datos.</p>
+      </div>
+
+      <div class="card">
+        <strong>9.6 Eliminación de Registros:</strong>
+        <p>Para dar de baja a un empleado, utilice el botón rojo <strong>"Eliminar"</strong> en la lista. Se solicitará una confirmación antes de borrar permanentemente el registro del dispositivo.</p>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p>Informe generado automáticamente por el Sistema de Asistencia Técnica.</p>
+      <p>© 2025 Pollos y Huevos de Cundinamarca - Ingeniería de Software</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.pollos.empleados",
+  "appName": "Pollos y Huevos de Cundinamarca",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Pollos y Huevos de Cundinamarca</title>
+
+  <style>
+    /* ==== ESTILO GENERAL ==== */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: url('modulo_de_inventarios.png') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    .overlay {
+      background: rgba(255, 255, 255, 0.85);
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 380px;
+      padding: 25px 20px;
+      text-align: center;
+      border: 3px solid #b5651d;
+    }
+
+    .login-box h1 {
+      color: #7a2e0e;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    /* ==== LOGO CIRCULAR AJUSTADO ==== */
+    .login-box img {
+      width: 2.5cm;     /* Diámetro 2.5 cm */
+      height: 2.5cm;
+      border-radius: 50%;    /* Forma circular */
+      object-fit: cover;     /* Ajusta la imagen al borde */
+      border: 3px solid #b5651d; /* Borde institucional */
+      margin: 10px auto 20px;
+      display: block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .login-box h2 {
+      color: #aa4b1b;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover {
+      background-color: #218838;
+    }
+
+    .error {
+      color: red;
+      margin-bottom: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #5a2e00;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <div class="login-box">
+      <h1>Pollos y Huevos de Cundinamarca</h1>
+      <img src="logo_pollos_y_huevos.png" alt="Logo Pollos y Huevos de Cundinamarca">
+      <h2>Iniciar Sesión</h2>
+
+      <div class="error" id="errorMsg">usuario no registrado</div>
+
+      <input type="text" id="usuario" placeholder="Nombre del empleado">
+      <input type="password" id="password" placeholder="Documento de identidad">
+
+      <button id="btnLogin">Ingresar</button>
+
+      <div class="footer">© 2025 Todos los derechos reservados</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("btnLogin").addEventListener("click", function(e) {
+      e.preventDefault();
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Normalizar documento para la comparación (quitar puntos si el usuario los puso)
+      const docNormalizado = password.replace(/\./g, '');
+
+      // Validar campos vacíos
+      if (usuario === "" || password === "") {
+        errorMsg.textContent = "Por favor, completa todos los campos.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      // Validar usuario administrador hardcodeado
+      if (usuario === "admin" && docNormalizado === "123456789") {
+        localStorage.setItem("usuarioActivo", JSON.stringify({ nombre: "Administrador", cargo: "Admin" }));
+        alert("✅ Bienvenido, Administrador!");
+        window.location.href = "empleados.html";
+        return;
+      }
+
+      // Recuperar empleados desde localStorage
+      const empleados = JSON.parse(localStorage.getItem("empleados")) || [];
+
+      // Buscar coincidencia en la lista de empleados
+      const empleadoEncontrado = empleados.find(emp => 
+        emp.nombre?.toLowerCase() === usuario.toLowerCase() &&
+        emp.documento === docNormalizado
+      );
+
+      if (empleadoEncontrado) {
+        localStorage.setItem("usuarioActivo", JSON.stringify(empleadoEncontrado));
+        alert("✅ Bienvenido, " + empleadoEncontrado.nombre + "!");
+        window.location.href = "empleados.html";
+      } else {
+        errorMsg.textContent = "usuario no registrado";
+        errorMsg.style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Empleados</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('granja3d.png') no-repeat center center;
+      background-size: 100% 100%;
+    }
+
+    .overlay {
+      background-color: rgba(255, 255, 255, 0.88);
+      margin: 10px auto;
+      padding: 15px;
+      width: 96%;
+      max-width: 1200px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: #6c2c00;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    h2 {
+      color: #b37500;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .search-container {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+    }
+    .search-container input {
+      width: calc(100% - 12px); /* Reduce el ancho ligeramente */
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #b37500;
+      font-size: 14px;
+      box-sizing: border-box; /* Mantiene el padding dentro del ancho definido */
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 20px;
+      margin-bottom: 30px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 1500px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      color: #5a3e1b;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f0f0f0;
+    }
+
+    .button {
+      background: #B8D685;
+      color: #254D1B;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      float: left;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background: #a6c473;
+      color: #1a3a14;
+    }
+
+    .edit-btn {
+      background: #4A90E2;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      margin: 2px;
+    }
+
+    .edit-btn:hover {
+      background: #357ABD;
+    }
+
+    .delete-btn {
+      background: #d9534f;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      margin: 2px;
+    }
+
+    .delete-btn:hover {
+      background: #c9302c;
+    }
+
+    /* Scrollbar personalizado */
+    .table-container::-webkit-scrollbar {
+      height: 12px;
+    }
+
+    .table-container::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 6px;
+    }
+
+    .table-container::-webkit-scrollbar-thumb {
+      background: #B8D685;
+      border-radius: 6px;
+    }
+
+    .table-container::-webkit-scrollbar-thumb:hover {
+      background: #a6c473;
+    }
+
+    .debug-panel {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 5px;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    .debug-panel h3 {
+      margin: 0 0 10px 0;
+      color: #495057;
+    }
+
+    /* Ajustes para Celulares (Pantallas pequeñas) */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+      .overlay {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <h1>Pollos y Huevos de Cundinamarca</h1>
+    <h2>Lista de Empleados</h2>
+
+    <!-- Panel de diagnóstico -->
+    <div class="debug-panel" id="debugPanel">
+      <h3>🔍 Diagnóstico del Sistema</h3>
+      <div id="debugInfo">Cargando información...</div>
+    </div>
+
+    <!-- Buscador -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Buscar empleado por nombre o cédula..." onkeyup="cargarEmpleados()">
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo Doc.</th>
+            <th>Número Doc.</th>
+            <th>Fecha Nac.</th>
+            <th>Nacionalidad</th>
+            <th>Estado Civil</th>
+            <th>Dirección</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Cargo</th>
+            <th>Departamento</th>
+            <th>Tipo Contrato</th>
+            <th>Fecha Ingreso</th>
+            <th>Jornada</th>
+            <th>Salario</th>
+            <th>Jefe Inmediato</th>
+            <th>EPS</th>
+            <th>AFP</th>
+            <th>ARL</th>
+            <th>Caja Compensación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="empleadosTableBody"></tbody>
+      </table>
+    </div>
+
+    <a href="empleados.html" class="button">Regresar al Menú</a>
+  </div>
+
+  <script>
+    let empleados = [];
+    let empleadoEditando = null;
+
+    document.addEventListener("DOMContentLoaded", function() {
+      console.log("🚀 INICIANDO LISTA DE EMPLEADOS...");
+      // Verificar sesión
+      if (!localStorage.getItem("usuarioActivo")) {
+        window.location.href = "index.html";
+        return;
+      }
+      cargarEmpleados();
+    });
+
+    function cargarEmpleados() {
+      const tabla = document.getElementById("empleadosTableBody");
+      const debugInfo = document.getElementById("debugInfo");
+      const filtro = document.getElementById("searchInput").value.toLowerCase();
+      
+      // Verificar permisos (Admin o Gerencia)
+      const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+      const tienePermisos = usuarioActivo && (usuarioActivo.cargo === "Admin" || usuarioActivo.cargo === "Gerencia");
+      
+      // Obtener empleados de localStorage
+      empleados = JSON.parse(localStorage.getItem("empleados")) || [];
+
+      // FILTRADO DE SEGURIDAD:
+      // Si el usuario no es Admin o Gerencia, solo ve su propio registro (comparando documento)
+      let empleadosAMostrar = empleados;
+      if (!tienePermisos && usuarioActivo && usuarioActivo.documento) {
+        empleadosAMostrar = empleados.filter(emp => emp.documento === usuarioActivo.documento);
+      }
+
+      // Aplicar filtro de búsqueda
+      empleadosAMostrar = empleadosAMostrar.filter(emp => 
+        (emp.nombre && emp.nombre.toLowerCase().includes(filtro)) || 
+        (emp.documento && emp.documento.includes(filtro))
+      );
+
+      console.log("=== DIAGNÓSTICO LISTA EMPLEADOS ===");
+      console.log("Registros totales en BD:", empleados.length);
+      console.log("Registros visibles para este usuario:", empleadosAMostrar.length);
+      
+      // Actualizar panel de diagnóstico
+      debugInfo.innerHTML = `
+        <strong>Registros visibles: ${empleadosAMostrar.length}</strong><br>
+        <strong>Última actualización:</strong> ${new Date().toLocaleString()}
+      `;
+
+      if (empleadosAMostrar.length === 0) {
+        tabla.innerHTML = '<tr><td colspan="22" style="text-align: center; padding: 20px; color: #666;">No se encontraron registros para mostrar</td></tr>';
+      } else {
+        console.log("✅ Empleados encontrados, creando tabla...");
+        tabla.innerHTML = "";
+        
+        empleadosAMostrar.forEach((emp) => {
+          // Buscar el índice original en la lista completa para mantener funcionalidad de botones
+          const indexOriginal = empleados.findIndex(e => e.documento === emp.documento);
+          
+          let fila = `
+            <tr>
+              <td>${emp.nombre || 'N/A'}</td>
+              <td>${emp.tipoDocumento || 'N/A'}</td>
+              <td>${emp.documento || 'N/A'}</td>
+              <td>${emp.fechaNacimiento || 'N/A'}</td>
+              <td>${emp.nacionalidad || 'N/A'}</td>
+              <td>${emp.estadoCivil || 'N/A'}</td>
+              <td>${emp.direccion || 'N/A'}</td>
+              <td>${emp.ciudad || 'N/A'}</td>
+              <td>${emp.telefono || 'N/A'}</td>
+              <td>${emp.correo || 'N/A'}</td>
+              <td>${emp.cargo || 'N/A'}</td>
+              <td>${emp.departamento || 'N/A'}</td>
+              <td>${emp.tipoContrato || 'N/A'}</td>
+              <td>${emp.fechaIngreso || 'N/A'}</td>
+              <td>${emp.jornada || 'N/A'}</td>
+              <td>${emp.salario && emp.salario !== "" ? '$' + Number(emp.salario).toLocaleString('es-CO') : 'N/A'}</td>
+              <td>${emp.jefeInmediato || 'N/A'}</td>
+              <td>${emp.eps || 'N/A'}</td>
+              <td>${emp.afp || 'N/A'}</td>
+              <td>${emp.arl || 'N/A'}</td>
+              <td>${emp.cajaCompensacion || 'N/A'}</td>
+              <td>
+                ${tienePermisos ? `
+                  <button class="edit-btn" onclick="editarEmpleado(${indexOriginal})">Editar</button>
+                  <button class="delete-btn" onclick="eliminarEmpleado(${indexOriginal})">Eliminar</button>
+                ` : '<span style="color: #999;">Solo lectura</span>'}
+              </td>
+            </tr>`;
+          tabla.innerHTML += fila;
+        });
+      }
+    }
+
+    // Función para editar: redirige al módulo
+    window.editarEmpleado = function(index) {
+      console.log("Editando índice:", index);
+      localStorage.setItem("empleadoAEditar", index);
+      window.location.href = "modulo_empleados.html";
+    };
+
+    // Función para eliminar totalmente el registro
+    window.eliminarEmpleado = function(index) {
+      if (confirm("¿Está seguro de que desea eliminar permanentemente este empleado?")) {
+        let lista = JSON.parse(localStorage.getItem("empleados")) || [];
+        lista.splice(index, 1);
+        localStorage.setItem("empleados", JSON.stringify(lista));
+        alert("Empleado eliminado correctamente.");
+        cargarEmpleados();
+      }
+    };
+
+    // Función para forzar recarga de datos
+    window.recargarDatos = function() {
+      console.log("🔄 Forzando recarga de datos...");
+      cargarEmpleados();
+    };
+
+    console.log("✅ LISTA DE EMPLEADOS CARGADA - Lista para usar");
+    console.log("💡 Usa recargarDatos() en la consola para refrescar la tabla");
+  </script>
+
+</body>
+</html>

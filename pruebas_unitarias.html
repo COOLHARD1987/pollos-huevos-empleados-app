@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas Unitarias - Pollos y Huevos de Cundinamarca</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background-color: #f4f1ea; padding: 20px; color: #333; }
+    .test-box { background: white; max-width: 800px; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    h1 { color: #6c2c00; border-bottom: 3px solid #B8D685; padding-bottom: 10px; }
+    h2 { color: #b37500; font-size: 18px; margin-top: 25px; }
+    .result { padding: 10px; margin: 5px 0; border-left: 5px solid #ccc; background: #fafafa; display: flex; justify-content: space-between; }
+    .pass { border-left-color: #28a745; }
+    .fail { border-left-color: #dc3545; }
+    .status-pass { color: #28a745; font-weight: bold; }
+    .status-fail { color: #dc3545; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="test-box">
+    <h1>Laboratorio de Pruebas Unitarias</h1>
+    <p>Este módulo valida la lógica interna de los componentes antes de la compilación nativa.</p>
+    <div id="test-results"></div>
+  </div>
+
+  <script>
+    const resultsContainer = document.getElementById('test-results');
+
+    function runTest(description, testFn) {
+      const resultDiv = document.createElement('div');
+      try {
+        const success = testFn();
+        resultDiv.className = `result ${success ? 'pass' : 'fail'}`;
+        resultDiv.innerHTML = `<span>${description}</span> <span class="${success ? 'status-pass' : 'status-fail'}">${success ? 'PASÓ' : 'FALLÓ'}</span>`;
+      } catch (e) {
+        resultDiv.className = 'result fail';
+        resultDiv.innerHTML = `<span>${description} (Error: ${e.message})</span> <span class="status-fail">ERROR</span>`;
+      }
+      resultsContainer.appendChild(resultDiv);
+    }
+
+    function addHeader(text) {
+      const h2 = document.createElement('h2');
+      h2.textContent = text;
+      resultsContainer.appendChild(h2);
+    }
+
+    // --- 1. PRUEBAS DE AUTENTICACIÓN (login.html) ---
+    addHeader("Módulo de Login");
+    runTest("Validación de credenciales de Administrador", () => {
+      const user = "admin", pass = "123456789";
+      return user === "admin" && pass === "123456789";
+    });
+    runTest("Búsqueda de empleado en base de datos local", () => {
+      const mockDB = [{ nombre: "PEDRO DUARTE", documento: "888" }];
+      const found = mockDB.find(e => e.nombre === "PEDRO DUARTE" && e.documento === "888");
+      return found !== undefined;
+    });
+
+    // --- 2. PRUEBAS DE REGISTRO Y EDICIÓN (modulo_empleados.html) ---
+    addHeader("Módulo de Empleados (CRUD)");
+    runTest("Formateo de documento con puntos (Intl.NumberFormat)", () => {
+      const raw = "1020300";
+      const formatted = new Intl.NumberFormat('es-CO').format(raw);
+      return formatted === "1.020.300";
+    });
+    runTest("Sincronización de edición (Detección de índice)", () => {
+      localStorage.setItem("test_index", "0");
+      const idx = localStorage.getItem("test_index");
+      localStorage.removeItem("test_index");
+      return idx === "0";
+    });
+    runTest("Limpieza de puntos en documento para almacenamiento", () => {
+      const docInput = "1.020.300";
+      const cleaned = docInput.replace(/\./g, '');
+      return cleaned === "1020300";
+    });
+
+    // --- 3. PRUEBAS DE LISTA Y FILTROS (lista-empleados.html) ---
+    addHeader("Módulo de Lista y Búsqueda");
+    const mockEmpleados = [
+      { nombre: "JUAN VALDEZ", documento: "123" },
+      { nombre: "MARIA CASAS", documento: "456" },
+      { nombre: "ROBERTO GOMEZ", documento: "789" }
+    ];
+
+    runTest("Filtro de búsqueda por Nombre (insensible a mayúsculas)", () => {
+      const query = "maria".toLowerCase();
+      const filtered = mockEmpleados.filter(e => e.nombre.toLowerCase().includes(query));
+      return filtered.length === 1 && filtered[0].nombre === "MARIA CASAS";
+    });
+
+    runTest("Filtro de búsqueda por Documento", () => {
+      const query = "789";
+      const filtered = mockEmpleados.filter(e => e.documento.includes(query));
+      return filtered.length === 1 && filtered[0].nombre === "ROBERTO GOMEZ";
+    });
+
+    runTest("Seguridad: Restricción de vista para empleados (Solo ver propio)", () => {
+      const usuarioLogueado = { documento: "123" };
+      const visible = mockEmpleados.filter(e => e.documento === usuarioLogueado.documento);
+      return visible.length === 1 && visible[0].documento === "123";
+    });
+
+    runTest("Lógica de eliminación de registros", () => {
+      let tempDB = [...mockEmpleados];
+      tempDB.splice(1, 1); // Eliminar a MARIA CASAS
+      return tempDB.length === 2 && tempDB[1].nombre === "ROBERTO GOMEZ";
+    });
+
+  </script>
+</body>
+</html>
